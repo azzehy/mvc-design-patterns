@@ -48,5 +48,13 @@ class ModelInteger extends Observable {
         this.setValue(this.#value - 1);
     }
 
+    //or verify if we can increment or decrem
+    canIncrement(){
+        return this.#value < ModelInteger.MAX;
+    }
+
+    canDecrement(){
+        return this.#value > ModelInteger.MIN;
+    }
 }
 
