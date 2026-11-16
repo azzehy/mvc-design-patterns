@@ -27,6 +27,16 @@ class Controler {
       this.model = model;
       this.model.addObserver(new PrintConsole())
 
-     
+      // update
+      let updateText = new UpdateTxt(this.view);
+      this.model.addObserver(updateText);
+      updateText.update(this.model);
+
+      //  action
+      this.view.buttonPlus.addEventListener('click', () => this.model.plus());
+      this.view.buttonMinus.addEventListener('click', () => this.model.minus());
+
+      this.view.textField.addEventListener('change', () => this.model.setValue(this.view.textField.value));
+
   }
 }

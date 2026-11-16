@@ -3,26 +3,50 @@
 // implementation class
 
 class ModelInteger extends Observable {
+    static MIN = 0;
+    static MAX = 10;
+
     #value = 0;
 
-    
+    //to protect from going out of the interval
+    setValue(newValue){
+        let number = Number(newValue);
+
+        if(String(newValue).trim() !== '' && Number.isFinite(number)){
+            number = Math.round(number);
+            //backwards to keep either the value we have or incase we reach
+            //the limit we keep ya 0 ya 10 
+            number = Math.max(ModelInteger.MIN, number); 
+            number = Math.min(ModelInteger.MAX, number);
+            this.#value = number;
+        }
+
+        this.notifyObservers();
+    }
 
 
     getValue(){
         return this.#value;
     }
     //before
+    // plus(){
+    //     this.#value++;
+    //     this.notifyObservers();
+    // }
+
+    // minus(){
+    //     this.#value--;
+    //     this.notifyObservers();
+    // }
+
+    //after controlling the interval
     plus(){
-        this.#value++;
-        this.notifyObservers();
+        this.setValue(this.#value + 1);
     }
 
     minus(){
-        this.#value--;
-        this.notifyObservers();
+        this.setValue(this.#value - 1);
     }
-
-
 
 }
 
