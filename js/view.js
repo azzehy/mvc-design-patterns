@@ -1,4 +1,4 @@
-
+//create wdgets and store them in attributes
 class View {
 
   constructor(){
@@ -20,10 +20,18 @@ class View {
     this.textField.type = 'text';
     this.textField.classList.add('textField');
 
+    this.label = document.createElement('label');
+    this.label.textContent = 'Activation ';
+    this.label.classList.add('label');
+
+    this.checkbox = document.createElement('input');
+    this.checkbox.type = 'checkbox';
+    this.label.appendChild(this.checkbox); //the box inside label
 
     this.div.appendChild(this.buttonPlus);
     this.div.appendChild(this.buttonMinus);
     this.div.appendChild(this.textField);
+    this.div.appendChild(this.label);
 
 
     let nodeParent = document.querySelector('#outer');

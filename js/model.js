@@ -28,7 +28,7 @@ class ModelInteger extends Observable {
     getValue(){
         return this.#value;
     }
-    //before
+    //before controlling interval
     // plus(){
     //     this.#value++;
     //     this.notifyObservers();
@@ -55,6 +55,20 @@ class ModelInteger extends Observable {
 
     canDecrement(){
         return this.#value > ModelInteger.MIN;
+    }
+}
+
+
+class ModelActivation extends Observable {
+    #active = true;
+
+    isActive(){
+        return this.#active;
+    }
+
+    setActive(active){
+        this.#active = active;
+        this.notifyObservers();
     }
 }
 
