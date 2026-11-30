@@ -18,11 +18,12 @@ $.i18n( {
 
 
 
-let model = new ModelInteger();
+// let model = new ModelInteger();
 
-let controler = new Controler(model);
-model.addObserver(new PrintConsole());
-model.plus();
-model.plus();
-model.minus();
+// let controler = new Controler(model);
+let superController = new SuperController();
+// model.addObserver(new PrintConsole());
+// model.plus();
+// model.plus();
+// model.minus();
 
