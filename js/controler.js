@@ -18,19 +18,22 @@ class UpdateTxt {
 
   
 }
-
-//class update for buttons that icremetn and decremetn
-class UpdateButtons{
-  constructor(view){
+class WidgetMediator {
+  constructor(view, model, activation){
     this.view = view;
+    this.model = model;
+    this.activation = activation;
   }
 
   update(observable, object){
-    this.view.buttonPlus.disabled = !observable.canIncrement();
-    this.view.buttonMinus.disabled = !observable.canDecrement();
+    // WE compute bith no matter who called
+    let active = this.activation.isActive();
+
+    this.view.buttonPlus.disabled  = !(active && this.model.canIncrement());
+    this.view.buttonMinus.disabled = !(active && this.model.canDecrement());
+    this.view.textField.disabled   = !active;
   }
 }
-
 
 //class update for the state of checkbox
 class UpdateCheckbox {
@@ -42,19 +45,6 @@ class UpdateCheckbox {
     this.view.checkbox.checked = observable.isActive();
   }
 }
-// to disable everything that can change the number leave onlly checkbox
-class UpdateActivation {
-  constructor(view){
-    this.view = view;
-  }
-
-  update(observable, object){
-    let disabled = !observable.isActive();
-    this.view.buttonPlus.disabled = disabled;
-    this.view.buttonMinus.disabled = disabled;
-    this.view.textField.disabled = disabled;
-  }
-}
 
 class Controler {
 
@@ -64,27 +54,22 @@ class Controler {
       this.model = model;
       this.model.addObserver(new PrintConsole());
       this.activation = new ModelActivation();
-
-
+    
       // ############## update ##############
       //for text field
       let updateText = new UpdateTxt(this.view);
       this.model.addObserver(updateText);
       updateText.update(this.model);
 
-      //for buttons(deja disablinaha b value interval db button is disabled)
-      let updateButtons = new UpdateButtons(this.view);
-      this.model.addObserver(updateButtons);
-      updateButtons.update(this.model);
-
       //we implemetn the update for checkbox and activatoion
       let updateCheckbox = new UpdateCheckbox(this.view);
       this.activation.addObserver(updateCheckbox);
       updateCheckbox.update(this.activation);
 
-      let updateActivation = new UpdateActivation(this.view);
-      this.activation.addObserver(updateActivation);
-      updateActivation.update(this.activation);
+      let mediator = new WidgetMediator(this.view, this.model, this.activation);
+      this.model.addObserver(mediator);
+      this.activation.addObserver(mediator);
+      mediator.update();
 
       //  action
       this.view.buttonPlus.addEventListener('click', 
@@ -101,9 +86,3 @@ class Controler {
   }
 }
 // we have widgets -> actions -> model -> observers -> widgets
-
-//problems withoout mediator is 
-//bar 1 when reaching 10 as max and then unticking it the plus button comes back to life
-//and when unticking a bar we can still modify its number from the other bar
-// let mediator  = new MediatorActivation
-
