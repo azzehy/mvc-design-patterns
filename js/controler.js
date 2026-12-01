@@ -29,9 +29,10 @@ class WidgetMediator {
     // WE compute bith no matter who called
     let active = this.activation.isActive();
 
-    this.view.buttonPlus.disabled  = !(active && this.model.canIncrement());
+    this.view.buttonPlus.disabled = !(active && this.model.canIncrement());
     this.view.buttonMinus.disabled = !(active && this.model.canDecrement());
-    this.view.textField.disabled   = !active;
+    this.view.textField.disabled = !active;
+    this.view.slider.disabled = !active;
   }
 }
 
@@ -46,11 +47,22 @@ class UpdateCheckbox {
   }
 }
 
+
+// slider controller
+class UpdateSlider {
+  constructor(view){
+    this.view = view;
+  }
+
+  update(observable, object){
+    this.view.slider.value = observable.getValue();
+  }
+}
 class Controler {
 
   constructor(model){
 
-      this.view = new View();
+      this.view = new View(ModelInteger.MIN, ModelInteger.MAX);
       this.model = model;
       this.model.addObserver(new PrintConsole());
       this.activation = new ModelActivation();
@@ -66,23 +78,38 @@ class Controler {
       this.activation.addObserver(updateCheckbox);
       updateCheckbox.update(this.activation);
 
+      // to contrrol both activation and buttons
       let mediator = new WidgetMediator(this.view, this.model, this.activation);
       this.model.addObserver(mediator);
       this.activation.addObserver(mediator);
       mediator.update();
 
+      //to add duncs to slider 
+      let updateSlider = new UpdateSlider(this.view);
+      this.model.addObserver(updateSlider);
+      updateSlider.update(this.model);
+
       //  action
       this.view.buttonPlus.addEventListener('click', 
-        () => this.model.plus());
+        () => this.model.plus()
+      );
+      
       this.view.buttonMinus.addEventListener('click', 
-        () => this.model.minus());
+        () => this.model.minus()
+      );
 
       this.view.textField.addEventListener('change', 
-        () => this.model.setValue(this.view.textField.value));
+        () => this.model.setValue(this.view.textField.value)
+      );
       
       //here we specifiy the activation desactivation action of the modelActivation
       this.view.checkbox.addEventListener('change',
-        () => this.activation.setActive(this.view.checkbox.checked));
+        () => this.activation.setActive(this.view.checkbox.checked)
+      );
+
+      this.view.slider.addEventListener('input',
+        () => this.model.setValue(this.view.slider.value)
+      );
   }
 }
 // we have widgets -> actions -> model -> observers -> widgets

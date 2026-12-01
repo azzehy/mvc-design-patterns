@@ -1,7 +1,7 @@
 //create wdgets and store them in attributes
 class View {
 
-  constructor(){
+  constructor(minValue, maxValue){
 
     this.div = document.createElement('div');
 
@@ -20,6 +20,14 @@ class View {
     this.textField.type = 'text';
     this.textField.classList.add('textField');
 
+    this.slider = document.createElement('input');
+    this.slider.type = 'range';
+    this.slider.min = minValue;
+    this.slider.max = maxValue;
+    this.slider.step = 1;
+    this.slider.classList.add('slider');
+
+
     this.label = document.createElement('label');
     this.label.textContent = 'Activation ';
     this.label.classList.add('label');
@@ -32,6 +40,7 @@ class View {
     this.div.appendChild(this.buttonMinus);
     this.div.appendChild(this.textField);
     this.div.appendChild(this.label);
+    this.div.appendChild(this.slider);
 
 
     let nodeParent = document.querySelector('#outer');
