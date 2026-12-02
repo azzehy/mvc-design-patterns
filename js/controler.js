@@ -28,9 +28,13 @@ class WidgetMediator {
   update(observable, object){
     // WE compute bith no matter who called
     let active = this.activation.isActive();
+    let canPlus = active && this.model.canIncrement();
+    let canMinus = active && this.model.canDecrement();
 
-    this.view.buttonPlus.disabled = !(active && this.model.canIncrement());
-    this.view.buttonMinus.disabled = !(active && this.model.canDecrement());
+    this.view.buttonPlus.disabled = !canPlus;
+    this.view.buttonMinus.disabled = !canMinus;
+    this.view.menuPlus.disabled = !canPlus;
+    this.view.menuMinus.disabled = !canMinus;
     this.view.textField.disabled = !active;
     this.view.slider.disabled = !active;
   }
@@ -109,6 +113,14 @@ class Controler {
 
       this.view.slider.addEventListener('input',
         () => this.model.setValue(this.view.slider.value)
+      );
+
+      //the menu actio
+      this.view.menuPlus.addEventListener('click',
+        () => this.model.plus()
+      );
+      this.view.menuMinus.addEventListener('click',
+        () => this.model.minus()
       );
   }
 }
