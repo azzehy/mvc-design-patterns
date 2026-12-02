@@ -107,3 +107,23 @@ body {
     pointer-events:none;
     opacity:0.4;
 }
+
+
+.view-menu {
+  position: relative;
+  /* 
+    @author Alae Amri li sayb hadi nady
+  */
+  left: -30px; 
+}
+
+.view-menu-items {
+  position: absolute;        /* floats over the band instead of pushing it */
+  top: 100%;                 /* just below the "Menu" title */
+  left: 0;
+  z-index: 10;               /* above the other band */
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #379683;
+}
