@@ -6,6 +6,26 @@ class View {
     this.div = document.createElement('div');
 
     this.div.classList.add('bottom');
+
+    //the menu
+    this.menu = document.createElement('details');
+    this.menu.classList.add('view-menu');
+
+    let summary = document.createElement('summary');
+    summary.textContent = 'Menu';
+    this.menu.appendChild(summary);
+
+    let menuItems = document.createElement('div');
+    menuItems.classList.add('view-menu-items');
+    this.menu.appendChild(menuItems);
+
+    this.menuPlus = document.createElement('button');
+    this.menuPlus.textContent = 'Increase';
+    menuItems.appendChild(this.menuPlus);
+
+    this.menuMinus = document.createElement('button');
+    this.menuMinus.textContent = 'Decrease';
+    menuItems.appendChild(this.menuMinus);
     
     this.buttonPlus = document.createElement('button');
     this.buttonPlus.textContent = '+';
@@ -36,6 +56,7 @@ class View {
     this.checkbox.type = 'checkbox';
     this.label.appendChild(this.checkbox); //the box inside label
 
+    this.div.appendChild(this.menu);
     this.div.appendChild(this.buttonPlus);
     this.div.appendChild(this.buttonMinus);
     this.div.appendChild(this.textField);
