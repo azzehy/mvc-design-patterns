@@ -4,6 +4,15 @@ A practical implementation of **Model-View-Controller (MVC)** architecture and o
 
 This project is based on the *MVC Lab – Design Patterns* from Polytech Nantes (Info4). It explores the implementation of a constraint-based integer management application while progressively introducing software architecture concepts and design patterns.
 
+## Objectives
+
+- Understand and implement the MVC architectural pattern.
+- Implement the Observer pattern for communication between objects.
+- Separate application logic, user interface, and control logic.
+- Build interactive interfaces using HTML, CSS, and JavaScript.
+- Explore synchronization between multiple models.
+- Implement reusable and independent UI components.
+
 ## Technologies
 
 - **JavaScript (ES6+)**
