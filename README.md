@@ -55,9 +55,13 @@ This project is based on the *MVC Lab – Design Patterns* from Polytech Nantes 
 - Add contextual menus using right-click interactions.
 - Include tooltips for user actions.
 
-
-
-
+### 6. Internationalization (i18n)
+- Identify and localize application strings.
+- Create JSON translation dictionaries.
+- Integrate jQuery i18n.
+- Support French and English.
+- Display the current date using a formatting object.
+s
 ## Concepts Learned
 
 | Concept | Purpose |
