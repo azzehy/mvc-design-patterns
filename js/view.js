@@ -10,7 +10,7 @@ class View {
     this.menu.classList.add("view-menu");
 
     let summary = document.createElement("summary");
-    summary.textContent = "Menu";
+    summary.textContent = $.i18n("menu-title");
     this.menu.appendChild(summary);
 
     let menuItems = document.createElement("div");
@@ -18,11 +18,11 @@ class View {
     this.menu.appendChild(menuItems);
 
     this.menuPlus = document.createElement("button");
-    this.menuPlus.textContent = "Increase";
+    this.menuPlus.textContent = $.i18n("action-plus");
     menuItems.appendChild(this.menuPlus);
 
     this.menuMinus = document.createElement("button");
-    this.menuMinus.textContent = "Decrease";
+    this.menuMinus.textContent = $.i18n("action-minus");
     menuItems.appendChild(this.menuMinus);
 
     // plus and minus buttons
@@ -49,7 +49,7 @@ class View {
 
     // activation checkbox
     this.label = document.createElement("label");
-    this.label.textContent = "Activation ";
+    this.label.textContent = $.i18n("activation-label");
     this.label.classList.add("label");
 
     this.checkbox = document.createElement("input");
@@ -65,25 +65,25 @@ class View {
     this.contextMenu.appendChild(options);
 
     this.contextPlus = document.createElement("li");
-    this.contextPlus.textContent = "Increase";
+    this.contextPlus.textContent = $.i18n("action-plus");
     this.contextPlus.classList.add("menu-option");
     options.appendChild(this.contextPlus);
 
     this.contextMinus = document.createElement("li");
-    this.contextMinus.textContent = "Decrease";
+    this.contextMinus.textContent = $.i18n("action-minus");
     this.contextMinus.classList.add("menu-option");
     options.appendChild(this.contextMinus);
 
     // tooltips
-    this.buttonPlus.title = "Increase the integer by 1";
-    this.buttonMinus.title = "Decrease the integer by 1";
-    this.menuPlus.title = "Increase the integer by 1";
-    this.menuMinus.title = "Decrease the integer by 1";
-    this.contextPlus.title = "Increase the integer by 1";
-    this.contextMinus.title = "Decrease the integer by 1";
-    this.textField.title = `Type a value between ${minValue} and ${maxValue}, then press Enter`;
-    this.slider.title = "Drag to change the value";
-    this.checkbox.title = "Allow changes to this integer";
+    this.buttonPlus.title = $.i18n("action-plus-tooltip");
+    this.buttonMinus.title = $.i18n("action-minus-tooltip");
+    this.menuPlus.title = $.i18n("action-plus-tooltip");
+    this.menuMinus.title = $.i18n("action-minus-tooltip");
+    this.contextPlus.title = $.i18n("action-plus-tooltip");
+    this.contextMinus.title = $.i18n("action-minus-tooltip");
+    this.textField.title = $.i18n("text-field-tooltip", minValue, maxValue); // fills $1 and $2
+    this.slider.title = $.i18n("slider-tooltip");
+    this.checkbox.title = $.i18n("activation-tooltip");
 
     this.div.appendChild(this.menu);
     this.div.appendChild(this.buttonPlus);
